@@ -10,6 +10,23 @@ runInNewContext(script, context);
 
 const destinations = href => context.getMicrosoft365Destinations(href);
 
+test('E26A and E26B course cards link to their assigned Itslearning topics', () => {
+  const links = [...html.matchAll(
+    /<a href="([^"]+)" target="_blank" rel="noopener noreferrer">\s*<i class="bi bi-[1-4]-circle"><\/i>\s*<div class="link-card-title">Forløb 2\.([1-4])<\/div>\s*<div class="link-card-sub">(E26[AB]) Itslearning<\/div>\s*<\/a>/g
+  )].map(([, href, course, hold]) => ({ href, course, hold }));
+
+  assert.deepEqual(links, [
+    { href: 'https://ek.itslearning.com/plans/courses/7904/topics/26762', course: '1', hold: 'E26A' },
+    { href: 'https://ek.itslearning.com/plans/courses/7904/topics/26763', course: '2', hold: 'E26A' },
+    { href: 'https://ek.itslearning.com/plans/courses/7904/topics/26764', course: '3', hold: 'E26A' },
+    { href: 'https://ek.itslearning.com/plans/courses/7904/topics/26765', course: '4', hold: 'E26A' },
+    { href: 'https://ek.itslearning.com/plans/courses/7905/topics/26766', course: '1', hold: 'E26B' },
+    { href: 'https://ek.itslearning.com/plans/courses/7905/topics/26767', course: '2', hold: 'E26B' },
+    { href: 'https://ek.itslearning.com/plans/courses/7905/topics/26768', course: '3', hold: 'E26B' },
+    { href: 'https://ek.itslearning.com/plans/courses/7905/topics/26769', course: '4', hold: 'E26B' }
+  ]);
+});
+
 test('cards without links do not interrupt portal initialization', () => {
   assert.equal(destinations(null), null);
   assert.equal(destinations(undefined), null);
