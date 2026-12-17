@@ -9,7 +9,7 @@ function getMicrosoft365Destinations(href) {
       powerpoint: '/:p:/r'
     }[officeDocument[1].toLowerCase()];
     if (/^(?:sharepoint\.com|.+\.sharepoint\.com)$/i.test(browserUrl.hostname)
-      && !/^\/:(?:w|x|p):\/r\//i.test(browserUrl.pathname)) {
+      && !/^\/:(?:w|x|p):\/(?:r|g)\//i.test(browserUrl.pathname)) {
       browserUrl.pathname = `${appPath}${browserUrl.pathname}`;
     }
     browserUrl.searchParams.set('web', '1');

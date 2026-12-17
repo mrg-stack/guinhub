@@ -80,6 +80,42 @@ test('existing SharePoint document queries are preserved when browser mode is se
   assert.equal(result.desktop, document);
 });
 
+test('GUINark F27 shared workbook opens in Excel or its SharePoint browser viewer', () => {
+  const link = html.match(
+    /<a href="([^"]+)">\s*<i class="bi bi-file-earmark-spreadsheet"><\/i>\s*<div class="link-card-title">GUINark/
+  );
+  assert.ok(link, 'GUINark link should be present');
+  const document = link[1].replaceAll('&amp;', '&');
+  const result = destinations(document);
+
+  assert.equal(
+    result.desktop,
+    'ms-excel:ofe|u|https://erhvervsakademikbenhavn-my.sharepoint.com/:x:/g/personal/guin_ek_dk/cQpQRPvErFJCQb18ZWgz3lkoEgUDsvcq6LVDnEr0xfk7rFnl8A'
+  );
+  assert.equal(
+    result.browser,
+    'https://erhvervsakademikbenhavn-my.sharepoint.com/:x:/g/personal/guin_ek_dk/cQpQRPvErFJCQb18ZWgz3lkoEgUDsvcq6LVDnEr0xfk7rFnl8A?web=1'
+  );
+});
+
+test('F27 semester guide opens in PowerPoint or its SharePoint browser viewer', () => {
+  const link = html.match(
+    /<a href="([^"]+)">\s*<i class="bi bi-file-ppt"><\/i>\s*<div class="link-card-title">Semesterguide F27/
+  );
+  assert.ok(link, 'semester guide link should be present');
+  const document = link[1].replaceAll('&amp;', '&');
+  const result = destinations(document);
+
+  assert.equal(
+    result.desktop,
+    'ms-powerpoint:ofe|u|https://erhvervsakademikbenhavn.sharepoint.com/:p:/r/sites/TeamBusinessIT/_layouts/15/Doc.aspx?sourcedoc=%7B8FB99CB2-1816-42AD-A6E9-E37EA46246C8%7D&file=2.%20semesterguide%20F27.pptx&action=edit&mobileredirect=true&share=cQqynLmPFhitQqbp436kYkbIEgUD2x3MZozD3ezwQNqYQOr_Dw'
+  );
+  assert.equal(
+    result.browser,
+    'https://erhvervsakademikbenhavn.sharepoint.com/:p:/r/sites/TeamBusinessIT/_layouts/15/Doc.aspx?sourcedoc=%7B8FB99CB2-1816-42AD-A6E9-E37EA46246C8%7D&file=2.+semesterguide+F27.pptx&action=edit&mobileredirect=true&share=cQqynLmPFhitQqbp436kYkbIEgUD2x3MZozD3ezwQNqYQOr_Dw&web=1'
+  );
+});
+
 test('direct OneDrive document paths use the explicit Excel web viewer', () => {
   const document =
     'ms-excel:ofe|u|https://tenant-my.sharepoint.com/personal/user/Documents/Shared/Gruppeark.xlsx';
