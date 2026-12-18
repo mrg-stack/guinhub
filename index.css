@@ -898,7 +898,7 @@ body::before {
   position: fixed;
   z-index: -1;
   inset: 0;
-  background: url("https://www.ek.dk/media/2pxnlzmm/ek_sekundaert-logo_business-blue_rgb.png") center / min(88vw, 1300px) auto no-repeat;
+  background: url("assets/ek-watermark.png") center / min(88vw, 1300px) auto no-repeat;
   content: "";
   filter: url(#ek-logo-colour);
   opacity: 0.035;

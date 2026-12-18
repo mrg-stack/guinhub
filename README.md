@@ -38,6 +38,7 @@ It provides quick links to important tools and resources for both **teachers** a
 - [portal.js](portal.js) → Link filtering, favourites, and semester preferences
 - [themes.js](themes.js) → Theme preferences, seasonal effects, and opt-in music
 - [assets/icons.css](assets/icons.css) → Local SVG subset of the Bootstrap Icons used by the portal
+- [assets/ek-watermark.png](assets/ek-watermark.png) → EK background watermark, sourced from the [official EK media library](https://www.ek.dk/media/2pxnlzmm/ek_sekundaert-logo_business-blue_rgb.png)
 - [assets/netscape-icon.svg](assets/netscape-icon.svg) → Public-domain Netscape Navigator icon from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netscape_icon.svg)
 - Uses:
   - **Bootstrap Icons** (local SVG subset, MIT licensed)

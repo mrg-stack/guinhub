@@ -28,6 +28,13 @@ test('theme code is external and the page does not eagerly load MIDI or icon fon
   assert.match(html, /href="assets\/icons\.css\?/);
 });
 
+test('EK watermark is served from the portal', () => {
+  const css = read('index.css');
+  assert.match(css, /background:\s*url\(["']assets\/ek-watermark\.png["']\)/);
+  const image = readFileSync(new URL('../assets/ek-watermark.png', import.meta.url));
+  assert.deepEqual([...image.subarray(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
+});
+
 test('local SVG subset covers static and dynamically created icons without unused icons', () => {
   const sources = `${html}\n${read('portal.js')}`;
   const expected = [...new Set([...sources.matchAll(/\bbi-([a-z0-9]+(?:-[a-z0-9]+)*)\b/g)]
